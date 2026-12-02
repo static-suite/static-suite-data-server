@@ -36,6 +36,7 @@
     "post-build": "rm -Rf dist/**/*__tests__",
     "serve": "export DATASERVER_CONFIG_FILE=dataserver.test.config.json && node ./dist/bin/serve.js http",
     "lint": "eslint .",
+    "scan": "trivy fs --quiet --table-mode detailed --exit-code 1 --skip-dirs dist .",
     "docs": "yarn typedoc --out docs src/lib/",
     "prettier-format": "prettier --config .prettierrc 'src/**/*.ts' --write",
     "test": "jest",
