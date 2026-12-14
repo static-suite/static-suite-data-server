@@ -10,7 +10,6 @@ import {
   statusIndexUuid,
 } from './status';
 import { data } from './data';
-import { docs } from './docs';
 import { runTask, taskIndex } from './task';
 import {
   dumpIndex,
@@ -36,7 +35,6 @@ import { diffFull, diffIncremental, diffIndex, diffReset } from './diff';
 const routes = Router();
 
 routes.get('/', home);
-routes.get('/docs', docs);
 routes.get('/status/basic', statusBasic);
 routes.get('/status/index/url', statusIndexUrl);
 routes.get('/status/index/uuid', statusIndexUuid);

@@ -13,7 +13,6 @@ export const home = (req: Request, res: Response): void => {
       '/task': 'List of available tasks',
       '/cache': 'List of available cache bins',
       '/status': 'All things nerd',
-      '/docs': 'Documentation',
     },
   });
 };

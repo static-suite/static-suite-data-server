@@ -19,7 +19,6 @@
     "decache": "^4.6.1",
     "express": "^5.1.0",
     "fast-glob": "^3.2.12",
-    "marked": "^18.0.3",
     "microtime": "^4.0.1",
     "mime-types": "^3.0.1",
     "pug": "^3.0.3",
