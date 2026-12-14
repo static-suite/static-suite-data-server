@@ -13,30 +13,15 @@ const workDir_1 = require("../workDir");
 const cache_1 = require("../../utils/cache");
 const storeManager_1 = require("../storeManager");
 const hook_1 = require("../hook");
-const query_1 = require("../../query");
-const task_1 = require("../../task");
 const dependencyManager_1 = require("../dependency/dependencyManager");
-let initialUniqueIdAlreadySet = false;
 exports.dataDirManager = {
     load: async () => {
         logger_1.logger.info('Loading data dir...');
         const startDate = Date.now();
-        // Reset store, just in case this load is called on an already loaded store.
-        storeManager_1.storeManager.reset();
-        // Clear all caches.
-        cache_1.cache.clear();
-        // Reset all managers.
-        hook_1.hookManager.reset();
-        query_1.queryManager.reset();
-        task_1.taskManager.reset();
-        dependencyManager_1.dependencyManager.reset();
         // Invoke "store load start" hook.
         hook_1.hookManager.invokeOnStoreLoadStart();
         const modificationUniqueId = exports.dataDirManager.getModificationUniqueId();
-        if (!initialUniqueIdAlreadySet) {
-            store_1.store.initialUniqueId = modificationUniqueId;
-            initialUniqueIdAlreadySet = true;
-        }
+        store_1.store.initialUniqueId = modificationUniqueId;
         store_1.store.currentUniqueId = modificationUniqueId;
         logger_1.logger.info(`Found unique id: ${store_1.store.currentUniqueId}`);
         // Add all files to store.

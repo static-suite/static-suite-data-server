@@ -7,39 +7,20 @@ import { unixEpochUniqueId, workDirHelper } from '../workDir';
 import { cache } from '../../utils/cache';
 import { storeManager } from '../storeManager';
 import { hookManager } from '../hook';
-import { queryManager } from '../../query';
-import { taskManager } from '../../task';
 import { DataDirManager } from './dataDir.types';
 import { ChangedFiles } from '../workDir/workDir.types';
 import { dependencyManager } from '../dependency/dependencyManager';
-
-let initialUniqueIdAlreadySet = false;
 
 export const dataDirManager: DataDirManager = {
   load: async () => {
     logger.info('Loading data dir...');
     const startDate = Date.now();
 
-    // Reset store, just in case this load is called on an already loaded store.
-    storeManager.reset();
-
-    // Clear all caches.
-    cache.clear();
-
-    // Reset all managers.
-    hookManager.reset();
-    queryManager.reset();
-    taskManager.reset();
-    dependencyManager.reset();
-
     // Invoke "store load start" hook.
     hookManager.invokeOnStoreLoadStart();
 
     const modificationUniqueId = dataDirManager.getModificationUniqueId();
-    if (!initialUniqueIdAlreadySet) {
-      store.initialUniqueId = modificationUniqueId;
-      initialUniqueIdAlreadySet = true;
-    }
+    store.initialUniqueId = modificationUniqueId;
     store.currentUniqueId = modificationUniqueId;
     logger.info(`Found unique id: ${store.currentUniqueId}`);
 

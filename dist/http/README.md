@@ -655,7 +655,7 @@ module.exports.default = listContentsByTermId;
 
 Data Server allows the execution of custom tasks. Just like [queries](#queries) and [hooks](#hooks), tasks are stored in a file inside a directory defined by the `taskDir` / `--task-dir` option.
 
-Each task is a file named `${queryId}.task.js`, and it must export a default function that receives an object as an argument, containing two keys (`store` and `args`):
+Each task is a file named `${taskId}.task.js`, and it must export a default function that receives an object as an argument, containing two keys (`store` and `args`):
 
 - `store`: the object that holds all data. See [store internal structure](#store-internal-structure).
 
@@ -918,17 +918,16 @@ There are two valid run modes: `dev` and `prod`
 
 ### Dev run mode
 
-It watches for changes in the post processor and query files:
+It watches for changes in query and task files:
 
 - When a file inside the `queryDir` / `--query-dir` changes, all files inside that directory are reloaded to ensure any module or sub module is properly refreshed
-- When a file inside the `hookDir` / `--hook-dir` changes, all files inside that directory are reloaded, and the store is reloaded and passed again through all hooks, so any changes in them are applied to all data files.
 - When a file inside the `taskDir` / `--task-dir` changes, all files inside that directory are reloaded.
 
 This is the intended mode when developing queries (executing it by directly requesting the HTTP endpoint to execute a query). This mode is not required for the develop phase of a SSG, since the SSG will get the data from the Data Server only once.
 
 ### Prod run mode
 
-The query cache is enabled, and no watching is enabled for hook or query files.
+The query cache is enabled, and no watching is enabled query or task files.
 
 This is the intended mode for the HTTP endpoint in production, and for the develop/build phase of the SSG.
 

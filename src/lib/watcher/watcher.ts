@@ -1,9 +1,6 @@
 import { config } from '../config';
-import { dataDirManager } from '../store/dataDir/dataDirManager';
-import { logger } from '../utils/logger';
 import { cache } from '../utils/cache';
 import { watch } from '../utils/fs/fsWatchUtils';
-import { hookManager } from '../store/hook';
 import { queryManager } from '../query';
 import { taskManager } from '../task';
 
@@ -27,9 +24,6 @@ export const initWatcher = (): void => {
   if (config.queryDir) {
     paths.push(config.queryDir);
   }
-  if (config.hookDir) {
-    paths.push(config.hookDir);
-  }
   if (config.taskDir) {
     paths.push(config.taskDir);
   }
@@ -42,14 +36,6 @@ export const initWatcher = (): void => {
       // No need to clear the store subset cache, since no
       // file has been added/updated/deleted.
       cache.bin('query').clear();
-    }
-
-    // Remove all modules inside the hook directory and reload the whole
-    // data directory so hooks can be reapplied.
-    if (config.hookDir && filePath.startsWith(config.hookDir)) {
-      hookManager.reset();
-      dataDirManager.load();
-      logger.debug('Re-building store done');
     }
 
     // Remove all modules inside the task directory.

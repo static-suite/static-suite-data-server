@@ -2,11 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.initWatcher = void 0;
 const config_1 = require("../config");
-const dataDirManager_1 = require("../store/dataDir/dataDirManager");
-const logger_1 = require("../utils/logger");
 const cache_1 = require("../utils/cache");
 const fsWatchUtils_1 = require("../utils/fs/fsWatchUtils");
-const hook_1 = require("../store/hook");
 const query_1 = require("../query");
 const task_1 = require("../task");
 /**
@@ -29,9 +26,6 @@ const initWatcher = () => {
     if (config_1.config.queryDir) {
         paths.push(config_1.config.queryDir);
     }
-    if (config_1.config.hookDir) {
-        paths.push(config_1.config.hookDir);
-    }
     if (config_1.config.taskDir) {
         paths.push(config_1.config.taskDir);
     }
@@ -43,13 +37,6 @@ const initWatcher = () => {
             // No need to clear the store subset cache, since no
             // file has been added/updated/deleted.
             cache_1.cache.bin('query').clear();
-        }
-        // Remove all modules inside the hook directory and reload the whole
-        // data directory so hooks can be reapplied.
-        if (config_1.config.hookDir && filePath.startsWith(config_1.config.hookDir)) {
-            hook_1.hookManager.reset();
-            dataDirManager_1.dataDirManager.load();
-            logger_1.logger.debug('Re-building store done');
         }
         // Remove all modules inside the task directory.
         if (config_1.config.taskDir && filePath.startsWith(config_1.config.taskDir)) {
